@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Для Надежды ✨</title>
+<meta name="robots" content="noindex">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1022;--gold:#f3d58a;--text:#f4efe6;--shim:linear-gradient(110deg,#a57c2c,#fff1bf,#c9a04a,#e9edf5,#b8892f,#fff1bf,#a57c2c)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(circle at 50% 0,#232a52,var(--bg) 60%) fixed var(--bg);color:var(--text);font:19px/1.55 "Cormorant Garamond",Georgia,serif;text-align:center;overflow-x:hidden}
+body.lock{overflow:hidden;height:100vh}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+h1,h2,.sc{font-family:"Great Vibes",cursive;font-weight:400;line-height:1.2}
+.gold{background:var(--shim);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite}
+@keyframes sh{to{background-position:300% 0}}
+#start{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:70px;padding:20px;background:radial-gradient(circle,#252c56,var(--bg) 75%);transition:opacity .9s,visibility .9s}
+#start.gone{opacity:0;visibility:hidden}
+.env{position:relative;width:min(88vw,360px);aspect-ratio:3/2;margin-top:60px;perspective:900px}
+.env>div{position:absolute;inset:0;border-radius:10px}
+.back{background:#1c2244;box-shadow:0 0 40px #f3d58a55,0 20px 40px #0008}
+.front{z-index:3;background:linear-gradient(135deg,#2c3561,#1a2042 50%,#333d6d);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.edge{z-index:5;pointer-events:none;padding:5px;background:var(--shim);background-size:300% 100%;animation:sh 6s linear infinite;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.env>.flap{z-index:4;transform-origin:top;transition:transform 1s,z-index 0s .5s;filter:drop-shadow(0 4px 5px #0007)}
+.flap i{display:block;height:64%;background:linear-gradient(160deg,#414c84,#232a50);clip-path:polygon(0 0,100% 0,50% 100%)}
+.open .flap{transform:rotateX(180deg);z-index:1}
+.letter{position:absolute;left:6%;right:6%;top:8%;height:84%;z-index:2;background:#fbf6ea;color:#7a5a1c;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:10px;font-size:27px;transition:transform 1.3s .9s}
+.open .letter{transform:translateY(-68%)}
+#seal{position:absolute;z-index:6;left:50%;top:64%;translate:-50% -50%;width:104px;height:104px;border:0;border-radius:50%;cursor:pointer;background:var(--shim);background-size:300% 100%;animation:sh 4s linear infinite;box-shadow:inset 0 0 0 6px #fff4,inset 0 0 12px #6b4b10,0 0 26px #f3d58a99;color:#4d360c;font:30px/1 "Great Vibes",cursive;transition:opacity .5s}
+#seal small{display:block;font:600 11px "Cormorant Garamond",serif;margin-top:5px}
+.open #seal{opacity:0;pointer-events:none}
+main{max-width:480px;margin:auto;padding:40px 18px calc(60px + env(safe-area-inset-bottom))}
+h1{font-size:44px;margin-bottom:20px}
+h2{font-size:38px;margin:56px 0 18px}
+.card,.screen{padding:3px;border-radius:18px;background:var(--shim);background-size:300% 100%;box-shadow:0 0 22px #f3d58a40}
+.card{margin:26px 0;animation:sh 7s linear infinite}
+.card>div{background:#141933;border-radius:15px;overflow:hidden}
+.card img{display:block;width:100%;height:auto}
+.card p{padding:14px 16px}
+.screen{animation:sh 7s linear infinite}
+video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:15px;background:#000}
+.r{opacity:0;transform:translateY(34px);transition:opacity .9s,transform .9s}.r.on{opacity:1;transform:none}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.timer div{border:1px solid #f3d58a66;border-radius:12px;padding:10px 0;background:#ffffff0a;font-size:14px}
+.timer b{display:block;font-size:32px;color:var(--gold);text-shadow:0 0 12px #f3d58a;animation:tw 2s ease-in-out infinite;font-variant-numeric:tabular-nums}
+@keyframes tw{50%{text-shadow:0 0 3px #f3d58a}}
+.box{border:1px solid #f3d58a66;border-radius:18px;padding:22px;background:#ffffff0a}
+.box p+p{margin-top:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body class="lock">
+<canvas id="fx"></canvas>
+
+<div id="start">
+ <div class="env" id="env">
+  <div class="back"></div>
+  <div class="letter sc">С Новым 2027 годом, моя любимая Надя!</div>
+  <div class="front"></div>
+  <div class="flap"><i></i></div>
+  <div class="edge"></div>
+  <button id="seal" aria-label="Открыть письмо">К&amp;Н<small>07.05.2027</small></button>
+ </div>
+ <p>Для Надежды.<br>Нажми на печать, чтобы открыть ✨</p>
+</div>
+
+<main>
+ <h1 class="gold">С Новым 2027 годом, моя любимая Надя!</h1>
+ <p>Уходящий год стал для меня по-настоящему счастливым, потому что рядом была ты. Спасибо за твою улыбку, нежность и за то, что с тобой даже обычный день становится праздником.</p>
+
+ <h2 class="gold">Наши лучшие моменты</h2>
+ <div class="card r"><div><img src="photo1.jpg" alt="Утро рядом с тобой"><p>Как же счастливо начинается каждый мой день, когда ты рядом.</p></div></div>
+ <div class="card r"><div><img src="photo2.jpg" alt="Таиланд"><p>Наша поездка в Таиланд: солнце, океан, яркие эмоции и чувство, что с тобой хоть на край света.</p></div></div>
+ <div class="card r"><div><img src="photo3.jpg" alt="Треугольный домик"><p>Уютные вечера и утро в треугольном домике, где время останавливалось только для нас двоих.</p></div></div>
+ <div class="card r"><div><img src="photo4.jpg" alt="Прогулка в парке"><p>Наши прогулки, вкусняшки на лавочке, смех и разговоры обо всём на свете.</p></div></div>
+ <div class="card r"><div><img src="photo5.jpg" alt="Надя в лесу"><p>Наши спонтанные поездки в лес, где ты, весеннее солнце и клубника, а я не могу отвести от тебя глаз.</p></div></div>
+ <div class="card r"><div><img src="photo6.jpg" alt="Закат с кольцом"><p>Главный итог года: ты сказала «Да», и впереди нас ждёт наша новая глава.</p></div></div>
+
+ <section class="r">
+  <h2 class="gold">Момент, с которого началась наша новая глава 💍✨</h2>
+  <div class="screen"><video src="video.mp4#t=0.001" playsinline controls preload="metadata"></video></div>
+ </section>
+
+ <section class="r">
+  <h2 class="gold">До дня, когда ты станешь моей женой</h2>
+  <div class="timer" id="timer"><div><b>0</b>дней</div><div><b>0</b>часов</div><div><b>0</b>минут</div><div><b>0</b>секунд</div></div>
+ </section>
+
+ <section class="r">
+  <h2 class="gold">Мои обещания на 2027 год</h2>
+  <div class="box">
+   <p>Сделать нашу свадьбу 7 мая самым красивым и незабываемым днём.</p>
+   <p>А сразу после устроить нам заслуженный яркий отдых, где мы будем только вдвоём.</p>
+  </div>
+  <p class="sc gold" style="font-size:36px;margin-top:40px">Люблю тебя.<br>Твой Константин</p>
+ </section>
+</main>
+
+<script>
+const tg=window.Telegram&&window.Telegram.WebApp;
+try{tg.ready();tg.expand();tg.setHeaderColor('#0d1022');tg.setBackgroundColor('#0d1022')}catch(e){}
+const $=s=>document.querySelector(s),R=Math.random;
+// блёстки
+const cv=$('#fx'),c=cv.getContext('2d'),COL=['#f3d58a','#fff6d5','#dfe6f5','#d4a94a'];
+let W,H,parts=[];
+function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0)}
+size();addEventListener('resize',size);
+const dust=Array.from({length:70},()=>({x:R(),y:R(),r:.6+R()*1.8,v:.0003+R()*.0008,p:R()*7,c:COL[R()*4|0]}));
+function spray(x,y,n,force){for(let i=0;i<n&&parts.length<350;i++){const a=R()*6.28,v=R()*force;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,r:1.5+R()*3.5,star:R()<.35,c:COL[R()*4|0]})}}
+function dot(x,y,r,star){c.beginPath();if(star)for(let i=0;i<8;i++){const a=i*.785,k=i%2?r*.35:r*1.8;c.lineTo(x+Math.cos(a)*k,y+Math.sin(a)*k)}else c.arc(x,y,r,0,7);c.fill()}
+function frame(t){c.clearRect(0,0,W,H);
+for(const d of dust){d.y=(d.y+d.v)%1;c.globalAlpha=.25+.75*Math.abs(Math.sin(t/600+d.p));c.fillStyle=d.c;dot(d.x*W+Math.sin(t/1400+d.p)*8,d.y*H,d.r,d.r>2)}
+parts=parts.filter(p=>p.l>0);
+for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.vx*=.97;p.l-=.018;c.globalAlpha=Math.max(p.l,0);c.fillStyle=p.c;dot(p.x,p.y,p.r*p.l,p.star)}
+c.globalAlpha=1;requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+addEventListener('touchstart',e=>spray(e.touches[0].clientX,e.touches[0].clientY,10,3),{passive:true});
+addEventListener('touchmove',e=>spray(e.touches[0].clientX,e.touches[0].clientY,3,1.5),{passive:true});
+addEventListener('mousemove',e=>spray(e.clientX,e.clientY,2,1));
+// открытие конверта
+$('#seal').onclick=()=>{
+ try{tg.HapticFeedback.impactOccurred('medium')}catch(e){}
+ const b=$('#seal').getBoundingClientRect();spray(b.left+b.width/2,b.top+b.height/2,160,8);
+ $('#env').classList.add('open');
+ setTimeout(()=>{$('#start').classList.add('gone');document.body.classList.remove('lock');scrollTo(0,0)},3600);
+};
+// появление при скролле
+if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.r').forEach(e=>io.observe(e))}
+else document.querySelectorAll('.r').forEach(e=>e.classList.add('on'));
+// таймер до 7 мая 2027, 00:00 по Минску
+const end=new Date('2027-05-07T00:00:00+03:00').getTime(),nums=document.querySelectorAll('#timer b');
+function tick(){const s=Math.max(0,Math.floor((end-Date.now())/1000));[s/86400,s/3600%24,s/60%60,s%60].forEach((v,i)=>nums[i].textContent=Math.floor(v))}
+tick();setInterval(tick,1000);
+</script>
+</body></html>
